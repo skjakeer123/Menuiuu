@@ -2149,12 +2149,12 @@ const App = () => {
     if (currentScreen === 'policyAdvisorChat') {
       setIsMenuSelectionMode(true);
       setComparisonSource('menu');
-      
-      // If no policy type is selected, set a default one
-      if (!selectedPolicyType) {
-        setSelectedPolicyType('Health');
-      }
-      
+      // Ensure the listing shows the type of previously selected policies (so they appear highlighted)
+      const policyTypeToShow = policiesToCompare.length > 0
+        ? policiesToCompare[0].type
+        : (selectedPolicyType || 'Health');
+      setSelectedPolicyType(policyTypeToShow);
+
       // Navigate to selection screen while preserving policies
       navigateTo('selectionScreen', null, true);
       setShowPolicyListingBelowSelection(true);
@@ -2168,11 +2168,12 @@ const App = () => {
       // Existing behavior for other screens
       setIsMenuSelectionMode(true);
       setComparisonSource('menu');
-      
-      if (!selectedPolicyType) {
-        setSelectedPolicyType('Health');
-      }
-      
+      // Ensure the listing shows the type of previously selected policies (so they appear highlighted)
+      const policyTypeToShow = policiesToCompare.length > 0
+        ? policiesToCompare[0].type
+        : (selectedPolicyType || 'Health');
+      setSelectedPolicyType(policyTypeToShow);
+
       navigateTo('selectionScreen', null, true);
       setShowPolicyListingBelowSelection(true);
       setScrollToPolicyListing(true);
