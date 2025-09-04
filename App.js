@@ -2147,7 +2147,9 @@ const App = () => {
   const handleMenuClick = () => {
     // When in bot screen, directly show the selection screen with policy listing
     if (currentScreen === 'policyAdvisorChat') {
-      setIsMenuSelectionMode(true);
+      // Go directly to the plans page (listing) from chat
+      setIsMenuSelectionMode(false);
+      setIsFromChatMenu(true);
       setComparisonSource('menu');
       // Ensure the listing shows the type of previously selected policies (so they appear highlighted)
       const policyTypeToShow = policiesToCompare.length > 0
@@ -2155,10 +2157,8 @@ const App = () => {
         : (selectedPolicyType || 'Health');
       setSelectedPolicyType(policyTypeToShow);
 
-      // Navigate to selection screen while preserving policies
-      navigateTo('selectionScreen', null, true);
-      setShowPolicyListingBelowSelection(true);
-      setScrollToPolicyListing(true);
+      // Navigate to dedicated plans page while preserving policies
+      navigateTo('policyListing', null, true);
       
       // Ensure we maintain the previously selected policies
       if (policiesToCompare.length > 0) {
